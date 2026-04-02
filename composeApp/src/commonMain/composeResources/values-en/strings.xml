@@ -1,0 +1,48 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Bookshelf</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="login_field_name">Name or email</string>
+    <string name="login_field_password">Password</string>
+    <string name="login_button">Sign in</string>
+
+    <!-- Navigation Drawer -->
+    <string name="nav_bookshelf">Bookshelf</string>
+    <string name="nav_stats">Statistics</string>
+
+    <!-- Toolbar -->
+    <string name="toolbar_language">Language</string>
+    <string name="toolbar_profile">Profile</string>
+    <string name="toolbar_logout">Sign out</string>
+    <string name="toolbar_view_list">List view</string>
+    <string name="toolbar_view_grid">Grid view</string>
+
+    <!-- Bookshelf -->
+    <string name="bookshelf_title">Bookshelf</string>
+    <string name="bookshelf_download">Download</string>
+    <string name="bookshelf_download_light">Light book</string>
+    <string name="bookshelf_download_full">Full book</string>
+    <string name="bookshelf_downloading">Downloading…</string>
+    <string name="bookshelf_download_success">Download complete</string>
+    <string name="bookshelf_download_error">Download error</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_total_downloads">Total downloads</string>
+    <string name="stats_most_downloaded">Most downloaded book</string>
+    <string name="stats_light_downloads">Light downloads</string>
+    <string name="stats_full_downloads">Full downloads</string>
+    <string name="stats_download_errors">Download errors</string>
+    <string name="stats_sessions">Sessions started</string>
+    <string name="stats_current_language">Current language</string>
+    <string name="stats_storage_used">Storage used</string>
+    <string name="stats_last_downloaded">Last downloaded book</string>
+    <string name="stats_no_data">No data yet</string>
+
+    <!-- Languages -->
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+</resources>

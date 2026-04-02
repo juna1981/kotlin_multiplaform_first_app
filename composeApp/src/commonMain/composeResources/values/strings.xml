@@ -1,0 +1,48 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Librería</string>
+
+    <!-- Login -->
+    <string name="login_title">Bienvenido</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="login_field_name">Nombre o correo</string>
+    <string name="login_field_password">Contraseña</string>
+    <string name="login_button">Iniciar sesión</string>
+
+    <!-- Navigation Drawer -->
+    <string name="nav_bookshelf">Estantería</string>
+    <string name="nav_stats">Estadísticas</string>
+
+    <!-- Toolbar -->
+    <string name="toolbar_language">Idioma</string>
+    <string name="toolbar_profile">Perfil</string>
+    <string name="toolbar_logout">Cerrar sesión</string>
+    <string name="toolbar_view_list">Vista lista</string>
+    <string name="toolbar_view_grid">Vista cuadrícula</string>
+
+    <!-- Bookshelf -->
+    <string name="bookshelf_title">Estantería</string>
+    <string name="bookshelf_download">Descargar</string>
+    <string name="bookshelf_download_light">Libro ligero</string>
+    <string name="bookshelf_download_full">Libro completo</string>
+    <string name="bookshelf_downloading">Descargando…</string>
+    <string name="bookshelf_download_success">Descarga completada</string>
+    <string name="bookshelf_download_error">Error en la descarga</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_total_downloads">Total descargas</string>
+    <string name="stats_most_downloaded">Libro más descargado</string>
+    <string name="stats_light_downloads">Descargas ligeras</string>
+    <string name="stats_full_downloads">Descargas completas</string>
+    <string name="stats_download_errors">Errores de descarga</string>
+    <string name="stats_sessions">Sesiones iniciadas</string>
+    <string name="stats_current_language">Idioma actual</string>
+    <string name="stats_storage_used">Almacenamiento usado</string>
+    <string name="stats_last_downloaded">Último libro descargado</string>
+    <string name="stats_no_data">Sin datos aún</string>
+
+    <!-- Idiomas -->
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+</resources>
