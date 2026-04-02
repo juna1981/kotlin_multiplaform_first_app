@@ -1,48 +1,57 @@
 package com.example.myfirtsapp
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import myfirtsapp.composeapp.generated.resources.Res
-import myfirtsapp.composeapp.generated.resources.compose_multiplatform
+import com.example.myfirtsapp.app.rememberBookshelfAppState
+import com.example.myfirtsapp.localization.appStrings
+import com.example.myfirtsapp.model.AppMessage
+import com.example.myfirtsapp.ui.login.LoginScreen
+import com.example.myfirtsapp.ui.shell.MainShell
+import com.example.myfirtsapp.ui.theme.BookshelfTheme
+import kotlinx.coroutines.launch
 
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
+    val appState = rememberBookshelfAppState()
+    val strings = remember(appState.currentLanguage) { appStrings(appState.currentLanguage) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    fun showMessage(message: AppMessage) {
+        scope.launch {
+            snackbarHostState.showSnackbar(strings.formatMessage(message))
+        }
+    }
+
+    BookshelfTheme {
+        Scaffold(
+            snackbarHost = {
+                SnackbarHost(hostState = snackbarHostState)
+            },
+        ) { paddingValues ->
+            if (appState.currentUser == null) {
+                LoginScreen(
+                    strings = strings,
+                    onLogin = { identifier, password ->
+                        showMessage(appState.login(identifier, password))
+                    },
+                    modifier = Modifier.padding(paddingValues),
+                )
+            } else {
+                MainShell(
+                    appState = appState,
+                    strings = strings,
+                    onMessage = ::showMessage,
+                    modifier = Modifier.padding(paddingValues),
+                )
             }
         }
     }
